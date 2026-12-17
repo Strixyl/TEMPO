@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --tempo-bg: #09090b;
+  --tempo-surface: #111114;
+  --tempo-surface-alt: #18181b;
+  --tempo-border: #27272a;
+  --tempo-accent: #e4e4e7;
+}
+
+body {
+  background-color: var(--tempo-bg);
+  color: #f4f4f5;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible high-contrast keyboard focus ring across dark surfaces */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+/* Prevent iOS zoom on numeric inputs while keeping telemetry inputs crisp */
+input,
+select,
+textarea {
+  font-size: max(0.875rem, 14px);
+}
+
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
